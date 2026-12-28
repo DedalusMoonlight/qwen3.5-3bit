@@ -1,0 +1,82 @@
+{
+  "kind": "Post hoc robustness analysis on primary validation windows only",
+  "candidate": "constant",
+  "comparison": "gg-q3_K-reg",
+  "resamples": 10000,
+  "targets": 65536,
+  "description": "Re-sample nonempty bins defined by integer division of the window index. Bins can cross article boundaries.",
+  "results": [
+    {
+      "consecutive_source_windows": 1,
+      "nonempty_bins": 128,
+      "ppl_change_pct": -0.6818552030936378,
+      "ppl_ci_pct": [
+        -1.1472129295932973,
+        -0.2157417448550298
+      ],
+      "top1_change_pp": 0.16021728515625,
+      "top1_ci_pp": [
+        -0.05950927734375,
+        0.3723526000976557
+      ],
+      "leave_one_bin_out_range_pct": [
+        -0.7329429880748727,
+        -0.6109499174285322
+      ]
+    },
+    {
+      "consecutive_source_windows": 4,
+      "nonempty_bins": 92,
+      "ppl_change_pct": -0.6818552030936378,
+      "ppl_ci_pct": [
+        -1.1779617896125236,
+        -0.18886666818355602
+      ],
+      "top1_change_pp": 0.16021728515625,
+      "top1_ci_pp": [
+        -0.050694824249053555,
+        0.37760656020220584
+      ],
+      "leave_one_bin_out_range_pct": [
+        -0.734705296921462,
+        -0.6031047733331788
+      ]
+    },
+    {
+      "consecutive_source_windows": 8,
+      "nonempty_bins": 59,
+      "ppl_change_pct": -0.6818552030936378,
+      "ppl_ci_pct": [
+        -1.1626587396500763,
+        -0.21249173087088177
+      ],
+      "top1_change_pp": 0.16021728515625,
+      "top1_ci_pp": [
+        -0.05027640246859077,
+        0.37370816929133854
+      ],
+      "leave_one_bin_out_range_pct": [
+        -0.7431946427739176,
+        -0.6262718896537449
+      ]
+    },
+    {
+      "consecutive_source_windows": 16,
+      "nonempty_bins": 33,
+      "ppl_change_pct": -0.6818552030936378,
+      "ppl_ci_pct": [
+        -1.163849075790604,
+        -0.22953903763344127
+      ],
+      "top1_change_pp": 0.16021728515625,
+      "top1_ci_pp": [
+        -0.06729637954552324,
+        0.38795735158287414
+      ],
+      "leave_one_bin_out_range_pct": [
+        -0.7654047182736137,
+        -0.5694093919694304
+      ]
+    }
+  ]
+}

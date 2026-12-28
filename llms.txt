@@ -1,16 +1,27 @@
 # Three-bit weights for local Qwen3.5 inference
 
-> Discovery tag qwen35-3bit. Research notes, measurements, and a Metal decoder for post-training quantization of Qwen3.5 text weights. Perplexity applies only to matched samples. Lower is better.
+> Discovery tag qwen35-3bit. Research notes, measurements, and a Metal decoder for post-training quantization of Qwen3.5 text weights on Apple silicon. The 4B and 0.8B experiments reuse the same primary windows. Use within-sample comparisons.
 
-## Research
+## Qwen3.5-4B
 
-- [0.8B article, Markdown](https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/main/studies/0.8B/paper.md) — Calibration, seven-bit tags, ablations and packed inference on an Apple M4 Pro.
-- [4B transfer protocol](https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/ef7b27f98305862f44fba71ecb7d1395b28731af/studies/4B/protocol.md) — Comparison fixed before evaluating the 4B model.
-- [4B sample IDs and hashes](https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/main/studies/4B/splits.json) — Exact window indices and token digests.
-- [Citation metadata](https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/main/CITATION.cff) — Public identity, license and stable code repository.
+- [Article, Markdown](https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/main/PAPER.md) — Primary text version with protocol, results and limitations.
+- [Article, PDF](https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/main/PAPER.pdf) — Typeset version.
+- [Scores and runtime, JSON](https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/main/studies/4B/results/metrics.json) — PPL, accuracy, paired intervals, payload digest and timing trials.
+- [Scores, CSV](https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/main/studies/4B/results/metrics.csv) — One row per method and sample. The candidate is constant. Negative relative PPL favors the candidate.
+- [Evaluation plan](https://github.com/DedalusMoonlight/qwen3.5-3bit/blob/ef7b27f/studies/4B/protocol.md) — Frozen before evaluating 4B.
+- [Token hashes](https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/main/studies/4B/splits.json) — Sample IDs and public input digests.
+- [Hugging Face model](https://huggingface.co/DedalusMoonlight/Qwen3.5-4B-3bit-Shift-Metal) — Experimental text-only payload for the project’s Metal loader.
+- [Binary format](https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/main/studies/4B/FORMAT.md) — Seven-bit shared tags and three-bit codes.
+- [Reproduction](https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/main/studies/4B/README.md) — Dependency versions and instructions.
+- [Citation metadata](https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/main/CITATION.cff) — Public identity, preferred article citation and license.
 
-## Earlier measurements
+## Qwen3.5-0.8B
 
-- [0.8B aggregate metrics, CSV](https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/main/studies/0.8B/results/aggregate.csv) — PPL, hit rate and payload for each sample.
-- [0.8B paired comparisons, CSV](https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/main/studies/0.8B/results/paired.csv) — See the candidate column. The follow-up tests the constant shift.
-- [0.8B code and instructions](https://github.com/DedalusMoonlight/qwen3.5-3bit/tree/main/studies/0.8B) — Python, Metal and C++.
+- [Earlier article](https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/main/studies/0.8B/paper.md) — Scale and shift selection with ablations.
+- [Earlier results, CSV](https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/main/studies/0.8B/results/aggregate.csv) — Use the followup sample for the matched 0.8B comparison.
+- [Earlier paired comparisons](https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/main/studies/0.8B/results/paired.csv) — The follow-up candidate is constant. Other rows compare the Walsh variant.
+
+## Discovery
+
+- [GitHub topic](https://github.com/topics/qwen35-3bit)
+- [Hugging Face tag, JSON](https://huggingface.co/api/models?filter=qwen35-3bit)

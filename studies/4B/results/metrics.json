@@ -1,0 +1,293 @@
+{
+  "topic": "qwen35-3bit",
+  "base_model": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "title": "Three-bit weights for local Qwen3.5 inference at 4B",
+  "article": "https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/main/PAPER.md",
+  "weights": "https://huggingface.co/DedalusMoonlight/Qwen3.5-4B-3bit-Shift-Metal",
+  "protocol": "https://github.com/DedalusMoonlight/qwen3.5-3bit/blob/ef7b27f/studies/4B/protocol.md",
+  "dataset": "WikiText-2 (PyTorch examples preprocessing)",
+  "metric": "100 * (PPL_constant / PPL_row - 1). Negative favors constant.",
+  "intervals": "Paired percentile bootstrap, 10000 resamples. Short uses groups of four adjacent windows. Main uses individual windows.",
+  "primary_sample": "main",
+  "primary_comparison": "gg-q3_K-reg",
+  "payload_sha256": "a8e8489ec50f857c848bf9c5219632ce69342cc6de5399ece9606795a8c47698",
+  "scores": [
+    {
+      "sample": "main",
+      "mode": "ref",
+      "targets": 65536,
+      "payload_bytes": 8411510272,
+      "bits_per_text_parameter": 16.000014608567096,
+      "nll": 2.4687866991589544,
+      "ppl": 11.808111365325452,
+      "hits": 32504,
+      "top1_pct": 49.59716796875,
+      "candidate": "constant",
+      "relative_ppl_pct": 5.4151578978771955,
+      "ci_low": 4.911387635731007,
+      "ci_high": 5.918254334002675,
+      "paired_wins": 3,
+      "n_units": 128
+    },
+    {
+      "sample": "main",
+      "mode": "mlx-4-64",
+      "targets": 65536,
+      "payload_bytes": 2372777472,
+      "bits_per_text_parameter": 4.513395690813573,
+      "nll": 2.5159414277150063,
+      "ppl": 12.37825652925462,
+      "hits": 31971,
+      "top1_pct": 48.78387451171875,
+      "candidate": "constant",
+      "relative_ppl_pct": 0.5597130023654545,
+      "ci_low": -0.005316916804555176,
+      "ci_high": 1.1285142623277895,
+      "paired_wins": 49,
+      "n_units": 128
+    },
+    {
+      "sample": "main",
+      "mode": "gg-q4_K-reg",
+      "targets": 65536,
+      "payload_bytes": 2372777472,
+      "bits_per_text_parameter": 4.513395690813573,
+      "nll": 2.4815463574341265,
+      "ppl": 11.959744165319526,
+      "hits": 32370,
+      "top1_pct": 49.3927001953125,
+      "candidate": "constant",
+      "relative_ppl_pct": 4.07864138607558,
+      "ci_low": 3.611697435162877,
+      "ci_high": 4.549508682748675,
+      "paired_wins": 9,
+      "n_units": 128
+    },
+    {
+      "sample": "main",
+      "mode": "gg-q3_K-reg",
+      "targets": 65536,
+      "payload_bytes": 1814851072,
+      "bits_per_text_parameter": 3.4521319864559104,
+      "nll": 2.528364856581902,
+      "ppl": 12.532996126708493,
+      "hits": 31812,
+      "top1_pct": 48.541259765625,
+      "candidate": "constant",
+      "relative_ppl_pct": -0.6818552030936378,
+      "ci_low": -1.1472129295932973,
+      "ci_high": -0.2157417448550298,
+      "paired_wins": 82,
+      "n_units": 128
+    },
+    {
+      "sample": "main",
+      "mode": "scale",
+      "targets": 65536,
+      "payload_bytes": 1814851072,
+      "bits_per_text_parameter": 3.4521319864559104,
+      "nll": 2.5261927292012842,
+      "ppl": 12.505802407463543,
+      "hits": 31798,
+      "top1_pct": 48.5198974609375,
+      "candidate": "constant",
+      "relative_ppl_pct": -0.46588907332938007,
+      "ci_low": -0.9151648898592759,
+      "ci_high": -0.003810290747835077,
+      "paired_wins": 76,
+      "n_units": 128
+    },
+    {
+      "sample": "main",
+      "mode": "constant",
+      "targets": 65536,
+      "payload_bytes": 1814851072,
+      "bits_per_text_parameter": 3.4521319864559104,
+      "nll": 2.521522952010855,
+      "ppl": 12.447539240515008,
+      "hits": 31917,
+      "top1_pct": 48.70147705078125,
+      "candidate": "constant",
+      "relative_ppl_pct": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "paired_wins": 0,
+      "n_units": 128
+    },
+    {
+      "sample": "short",
+      "mode": "ref",
+      "targets": 16384,
+      "payload_bytes": 8411510272,
+      "bits_per_text_parameter": 16.000014608567096,
+      "nll": 2.974363465094939,
+      "ppl": 19.57715773840801,
+      "hits": 7264,
+      "top1_pct": 44.3359375,
+      "candidate": "constant",
+      "relative_ppl_pct": 3.5354192348286886,
+      "ci_low": 2.947349532742116,
+      "ci_high": 4.145964960792766,
+      "paired_wins": 0,
+      "n_units": 32
+    },
+    {
+      "sample": "short",
+      "mode": "mlx-4-64",
+      "targets": 16384,
+      "payload_bytes": 2372777472,
+      "bits_per_text_parameter": 4.513395690813573,
+      "nll": 3.040573662146926,
+      "ppl": 20.91723922230192,
+      "hits": 7088,
+      "top1_pct": 43.26171875,
+      "candidate": "constant",
+      "relative_ppl_pct": -3.0976692320210053,
+      "ci_low": -4.00995319351656,
+      "ci_high": -2.199845349885827,
+      "paired_wins": 29,
+      "n_units": 32
+    },
+    {
+      "sample": "short",
+      "mode": "gg-q4_K-reg",
+      "targets": 16384,
+      "payload_bytes": 2372777472,
+      "bits_per_text_parameter": 4.513395690813573,
+      "nll": 2.983812652149936,
+      "ppl": 19.763022717416316,
+      "hits": 7208,
+      "top1_pct": 43.994140625,
+      "candidate": "constant",
+      "relative_ppl_pct": 2.561701357869577,
+      "ci_low": 2.051575309172887,
+      "ci_high": 3.077780429101184,
+      "paired_wins": 1,
+      "n_units": 32
+    },
+    {
+      "sample": "short",
+      "mode": "gg-q3_K-reg",
+      "targets": 16384,
+      "payload_bytes": 1814851072,
+      "bits_per_text_parameter": 3.4521319864559104,
+      "nll": 3.018763798609143,
+      "ppl": 20.465975971795867,
+      "hits": 7146,
+      "top1_pct": 43.61572265625,
+      "candidate": "constant",
+      "relative_ppl_pct": -0.9610273819458979,
+      "ci_low": -1.7525554175177525,
+      "ci_high": -0.19831549703441345,
+      "paired_wins": 20,
+      "n_units": 32
+    },
+    {
+      "sample": "short",
+      "mode": "scale",
+      "targets": 16384,
+      "payload_bytes": 1814851072,
+      "bits_per_text_parameter": 3.4521319864559104,
+      "nll": 3.0209742121514864,
+      "ppl": 20.511264276742864,
+      "hits": 7093,
+      "top1_pct": 43.292236328125,
+      "candidate": "constant",
+      "relative_ppl_pct": -1.1797026977649003,
+      "ci_low": -1.952931393865486,
+      "ci_high": -0.4108706369336316,
+      "paired_wins": 21,
+      "n_units": 32
+    },
+    {
+      "sample": "short",
+      "mode": "constant",
+      "targets": 16384,
+      "payload_bytes": 1814851072,
+      "bits_per_text_parameter": 3.4521319864559104,
+      "nll": 3.009107048099395,
+      "ppl": 20.26929233872444,
+      "hits": 7185,
+      "top1_pct": 43.853759765625,
+      "candidate": "constant",
+      "relative_ppl_pct": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "paired_wins": 0,
+      "n_units": 32
+    }
+  ],
+  "packed_inference": [
+    {
+      "mode": "constant",
+      "system": "26.2",
+      "device": "Apple M4 Pro",
+      "active_bytes": 1825103880,
+      "steps": 64,
+      "warmup": 16,
+      "runs": [
+        [
+          35.240221649143756,
+          1924316440
+        ],
+        [
+          35.229186500035006,
+          1924316440
+        ],
+        [
+          35.25468942947484,
+          1924316440
+        ],
+        [
+          35.039290544006924,
+          1924316440
+        ],
+        [
+          34.58590994303776,
+          1924316440
+        ]
+      ],
+      "median": 35.229186500035006,
+      "max_peak": 1924316440,
+      "max_error": 5.435943603515625e-05,
+      "mean_error": 4.563932634482626e-06,
+      "matches": 32
+    },
+    {
+      "mode": "mlx-4-64",
+      "system": "26.2",
+      "device": "Apple M4 Pro",
+      "active_bytes": 2382573576,
+      "steps": 64,
+      "warmup": 16,
+      "runs": [
+        [
+          59.52811873007297,
+          2751805156
+        ],
+        [
+          59.476516059532216,
+          2751805156
+        ],
+        [
+          59.691089290987335,
+          2751805156
+        ],
+        [
+          59.73277512595166,
+          2751805156
+        ],
+        [
+          59.65092323459853,
+          2751805156
+        ]
+      ],
+      "median": 59.65092323459853,
+      "max_peak": 2751805156,
+      "max_error": 0.004464149475097656,
+      "mean_error": 0.0004508323618210852,
+      "matches": 32
+    }
+  ]
+}

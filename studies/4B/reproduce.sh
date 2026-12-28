@@ -15,3 +15,4 @@ python3 audit.py
 python3 packed.py constant
 python3 packed.py mlx-4-64
 python3 summarize.py
+python3 sensitivity.py

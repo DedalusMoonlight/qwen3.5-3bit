@@ -16,3 +16,13 @@ keywords:
   - Metal
   - MLX
 abstract: "Implementation, paired measurements and research notes on packed three-bit text inference with Qwen3.5 on Apple silicon."
+version: "0.1.0"
+date-released: 2026-12-28
+preferred-citation:
+  type: report
+  title: "Three-bit weights for local Qwen3.5 inference at 4B"
+  authors:
+    - name: DedalusMoonlight
+      website: https://github.com/DedalusMoonlight
+  year: 2026
+  url: https://github.com/DedalusMoonlight/qwen3.5-3bit/blob/v0.1.0/PAPER.md

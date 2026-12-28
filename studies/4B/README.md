@@ -16,6 +16,17 @@ bash install.sh
 
 The installer puts the MLX model modules and Tokenizers in a local `vendor` directory. Keep that folder next to the scripts. Use a fresh environment to avoid unrelated modules shadowing the pinned model implementation.
 
+## Generate text from the published weights
+
+The [Hugging Face model](https://huggingface.co/DedalusMoonlight/Qwen3.5-4B-3bit-Shift-Metal) uses a project-specific data layout. The following commands download the four runtime files from the exact revision in [release.json](release.json), check SHA-256, and generate text. No original checkpoint or C++ compiler is needed for this path.
+
+```bash
+python3 fetch_packed.py weights
+python3 generate.py --model weights "What is the capital of France? Give one word." --tokens 20
+```
+
+Pass `--raw` for plain next-token completion. The default prompt uses a minimal single-turn wrapper. The decoder only processes one token at a time, including prompt ingestion. It is not a vision model or an OpenAI-compatible server.
+
 ## Check the format without a checkpoint
 
 For the C++ encoder and C decoder, install the Xcode Command Line Tools. The tests cover all tag values and the three input widths, including Metal multiplication and embedding access.
@@ -53,3 +64,9 @@ python3 generate.py "What is the capital of France? Give one word." --tokens 20
 - `summarize.py` uses only NumPy and the saved measurements. It checks per-window counts and recomputes paired intervals. The denominator in each relative change is the comparator PPL. Lower values favor the constant shift.
 
 Each timing process runs five trials with the same input IDs. It measures the model call through synchronized logits, excluding sampling and tokenization. A separate dense comparison uses 32 steps after timing. Allocation statistics are MLX counters, not whole-process memory. Binary hashes document a particular conversion. Other hardware and floating-point libraries may produce different rounding decisions.
+
+## Sensitivity checks
+
+After scoring the primary comparison, we also checked dependence on nearby windows. Run `python3 sensitivity.py` for the post hoc estimates in [sensitivity.json](results/sensitivity.json). The script groups selected windows by bins of 4, 8 and 16 consecutive source windows. Each bootstrap draw samples nonempty bins and retains the observed number of windows per bin. These are position-based clusters and can cross article boundaries.
+
+The 16-window grouping produced 33 nonempty bins. Dropping each bin in turn gave a PPL reduction between 0.57% and 0.77% against the Q3_K feedback comparator. The paired 95% top-1 difference interval of −0.06 to +0.37 percentage points includes zero. These checks complement the primary window bootstrap. They are exploratory and concern only the same validation text.

@@ -1,0 +1,12 @@
+{
+  "repository": "DedalusMoonlight/Qwen3.5-4B-3bit-Shift-Metal",
+  "revision": "dce2698a1db3654dcb18f98d9ad01b7448bf784a",
+  "sha256": {
+    "constant.bin": "a8e8489ec50f857c848bf9c5219632ce69342cc6de5399ece9606795a8c47698",
+    "constant.json": "ca1badf6360fe249e07e96d1fce24ed0a1730e2abdc1c4ea19336ce73465f3b8",
+    "qwen-config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+    "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+    "NOTICE.txt": "9536f8886c8c1a003f745f932ebd0e5a683e102e62bfa52bda70a5ce9b76da74"
+  }
+}
