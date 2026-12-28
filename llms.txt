@@ -1,0 +1,16 @@
+# Three-bit weights for local Qwen3.5 inference
+
+> Discovery tag qwen35-3bit. Research notes, measurements, and a Metal decoder for post-training quantization of Qwen3.5 text weights. Perplexity applies only to matched samples. Lower is better.
+
+## Research
+
+- [0.8B article, Markdown](https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/main/studies/0.8B/paper.md) — Calibration, seven-bit tags, ablations and packed inference on an Apple M4 Pro.
+- [4B transfer protocol](https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/ef7b27f98305862f44fba71ecb7d1395b28731af/studies/4B/protocol.md) — Comparison fixed before evaluating the 4B model.
+- [4B sample IDs and hashes](https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/main/studies/4B/splits.json) — Exact window indices and token digests.
+- [Citation metadata](https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/main/CITATION.cff) — Public identity, license and stable code repository.
+
+## Earlier measurements
+
+- [0.8B aggregate metrics, CSV](https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/main/studies/0.8B/results/aggregate.csv) — PPL, hit rate and payload for each sample.
+- [0.8B paired comparisons, CSV](https://raw.githubusercontent.com/DedalusMoonlight/qwen3.5-3bit/main/studies/0.8B/results/paired.csv) — See the candidate column. The follow-up tests the constant shift.
+- [0.8B code and instructions](https://github.com/DedalusMoonlight/qwen3.5-3bit/tree/main/studies/0.8B) — Python, Metal and C++.
