@@ -1,0 +1,6 @@
+Selection after dev, A, B and story inspection. No C/D outcomes inspected.
+Primary codec ridge. Use pooled wikiC+wikiD next-token NLL, convert to PPL.
+Main equal-size comparator gg-q3_K-reg. Other focal controls gg-iq3_s-reg, mlx-4-64.
+Matched offset ablation ridge0. Show all the controls and a four-bit Q4_K comparison.
+Paired bootstrap of 32 contiguous 4-window units, 10000 draws. Pointwise intervals.
+Report A/B and stories as exploratory only. This is a local analysis note, not a public preregistration.

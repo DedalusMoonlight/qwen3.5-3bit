@@ -1,0 +1,5 @@
+After inspecting C/D and the first validation sample, freeze the constant-offset variant.
+Primary follow-up comparison against gg-q3_K-reg, using the next 128 windows in
+the validation permutation. Same tags and search without offsets (scale) isolate
+the constant shift. Report ridge and MLX-4 for context. No further tuning.
+Use 10,000 paired window resamples with seed 20270101. This note is local. 
